@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Payment</h1>
+
+<h2>Total Amount : ₹ {{ total }}</h2>
+
+<form method="POST">
+
+<h3>Select Payment Method</h3>
+
+<input
+type="radio"
+name="payment"
+value="UPI"
+required>
+
+UPI
+
+<br><br>
+
+<input
+type="radio"
+name="payment"
+value="Credit Card">
+
+Credit Card
+
+<br><br>
+
+<input
+type="radio"
+name="payment"
+value="Debit Card">
+
+Debit Card
+
+<br><br>
+
+<input
+type="radio"
+name="payment"
+value="Cash On Delivery">
+
+Cash On Delivery
+
+<br><br>
+
+<button type="submit">
+
+Pay Now
+
+</button>
+
+</form>
+
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<a href="/">Home</a>
+<a href="/admin_logout">
+    <button>Logout</button>
+</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Category</th>
+
+<th>Price</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product.id }}</td>
+
+<td>{{ product.name }}</td>
+
+<td>{{ product.category }}</td>
+
+<td>₹ {{ product.price }}</td>
+
+<td>
+
+<a href="/edit_product/{{ product.id }}">
+
+<button>Edit</button>
+
+</a>
+
+<a href="/delete_product/{{ product.id }}"
+onclick="return confirm('Are you sure you want to delete this product?');">
+
+<button class="delete-btn">
+
+Delete
+
+</button>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/add_product">
+
+<button>Add Product</button>
+
+</a>
+
+</body>
+
+</html>

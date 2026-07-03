@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Successful</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<h1>
+
+🎉 Order Placed Successfully
+
+</h1>
+
+<hr>
+
+<h2>Customer Details</h2>
+
+<p><b>Name:</b> {{ name }}</p>
+
+<p><b>Phone:</b> {{ phone }}</p>
+
+<p><b>Address:</b> {{ address }}</p>
+
+<p><b>Payment:</b> {{ payment }}</p>
+
+<p><b>Total Paid:</b> ₹ {{ total }}</p>
+
+<br>
+
+<a href="/">
+
+<button>
+
+Continue Shopping
+
+</button>
+
+</a>
+
+</body>
+
+</html>

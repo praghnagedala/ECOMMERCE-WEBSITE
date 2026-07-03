@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+
+<h1>Product Details</h1>
+
+<a href="/">⬅ Back to Home</a>
+
+</header>
+
+<div class="product-details">
+
+    <img src="{{ product.image }}" alt="{{ product.name }}">
+
+    <div class="details">
+
+        <h2>{{ product.name }}</h2>
+
+        <p>{{ product.description }}</p>
+
+        <p><strong>Category:</strong> {{ product.category }}</p>
+
+        <h3>₹ {{ product.price }}</h3>
+
+        <button>Add to Cart</button>
+        <hr>
+
+<h2>Write a Review</h2>
+
+<form method="POST" action="/review/{{ product.id }}">
+
+<label>Rating</label>
+
+<select name="rating" required>
+
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+
+</select>
+
+<br><br>
+
+<textarea
+name="review"
+placeholder="Write your review..."
+required>
+</textarea>
+
+<br><br>
+
+<button type="submit">
+
+Submit Review
+
+</button>
+
+</form>
+
+<hr>
+
+<h2>Customer Reviews</h2>
+
+{% for r in reviews %}
+
+<div class="review-box">
+
+<h3>{{ r.name }}</h3>
+
+<p>Rating : ⭐ {{ r.rating }}/5</p>
+
+<p>{{ r.review }}</p>
+
+<hr>
+
+</div>
+
+{% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Your Shopping Cart</h1>
+    <a href="/">Continue Shopping</a>
+</header>
+
+{% if cart_items %}
+
+<table border="1" cellpadding="10" cellspacing="0">
+
+<tr>
+    <th>Image</th>
+    <th>Product</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Subtotal</th>
+    <th>Action</th>
+</tr>
+
+{% for item in cart_items %}
+
+<tr>
+
+<td>
+<img src="{{ item.image }}" width="100">
+</td>
+
+<td>{{ item.name }}</td>
+
+<td>₹ {{ item.price }}</td>
+
+<td>
+
+<a href="/decrease/{{ item.id }}">
+<button>-</button>
+</a>
+
+{{ item.quantity }}
+
+<a href="/increase/{{ item.id }}">
+<button>+</button>
+</a>
+
+</td>
+
+<td>₹ {{ item.price * item.quantity }}</td>
+<td>
+    <a href="/remove/{{ item.id }}">
+        <button class="remove-btn">Remove</button>
+    </a>
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h2>Total : ₹ {{ total }}</h2>
+
+<a href="/checkout">
+<button>Proceed to Checkout</button>
+</a>
+
+{% else %}
+
+<h2>Your cart is empty.</h2>
+
+{% endif %}
+
+</body>
+</html>

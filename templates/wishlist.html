@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wishlist</title>
+</head>
+<body>
+
+<h1>My Wishlist ❤️</h1>
+
+<a href="/">Home</a>
+
+<hr>
+
+{% if items %}
+
+{% for item in items %}
+
+<div>
+
+<h3>{{ item.name }}</h3>
+
+<img src="{{ url_for('static', filename=item.image) }}" width="150">
+
+<p>₹ {{ item.price }}</p>
+
+<a href="/add_to_cart/{{ item.id }}">
+    <button>Add to Cart</button>
+</a>
+
+<a href="/remove_wishlist/{{ item.id }}">
+    <button>Remove</button>
+</a>
+
+<hr>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<h3>No items in wishlist</h3>
+
+{% endif %}
+
+</body>
+</html>

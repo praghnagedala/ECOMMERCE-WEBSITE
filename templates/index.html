@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My E-Commerce Store</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>My E-Commerce Store</h1>
+
+    <a href="/">Home</a> |
+    <a href="/register">Register</a> |
+    <a href="/cart">🛒 Cart</a> |
+    <a href="/orders">My Orders</a> |
+    <a href="/profile">My Profile</a> |
+    <a href="/admin">Admin</a> |
+    <a href="/wishlist">Wishlist ❤️</a> |
+    <a href="/login">Login</a> |
+    <a href="/logout">Logout</a>
+</header>
+<section class="search-bar">
+
+    <form action="/" method="GET">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search products..."
+            value="{{ search if search else '' }}">
+
+        <button type="submit">Search</button>
+
+    </form>
+
+</section>
+<section class="category-filter">
+
+    <a href="/">All</a>
+
+    {% for cat in categories %}
+
+        <a href="/?category={{ cat.category }}">
+            {{ cat.category }}
+        </a>
+
+    {% endfor %}
+
+</section>
+<section class="products">
+
+{% for product in products %}
+
+<div class="card">
+
+    <img src="{{ url_for('static', filename=product.image) }}">
+
+    <h2>
+
+<a href="/product/{{ product.id }}">
+
+{{ product.name }}
+
+</a>
+
+</h2>
+
+    <p>{{ product.description }}</p>
+
+    <p><strong>Category:</strong> {{ product.category }}</p>
+
+    <h3>₹ {{ product.price }}</h3>
+
+    <a href="/add_to_cart/{{ product.id }}">
+    <button>Add to Cart</button>
+</a>
+<a href="/add_to_wishlist/{{ product.id }}">
+    <button>❤️ Wishlist</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</section>
+
+</body>
+</html>

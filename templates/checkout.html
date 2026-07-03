@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+<h1>Checkout</h1>
+
+<h2>Order Summary</h2>
+
+<table border="1">
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Qty</th>
+</tr>
+
+{% for item in cart_items %}
+
+<tr>
+
+<td>{{ item.name }}</td>
+
+<td>₹ {{ item.price }}</td>
+
+<td>{{ item.quantity }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h2>Total : ₹ {{ total }}</h2>
+
+<hr>
+
+<form method="POST">
+
+<input
+type="text"
+name="name"
+placeholder="Full Name"
+required>
+
+<br><br>
+
+<input
+type="text"
+name="phone"
+placeholder="Phone Number"
+required>
+
+<br><br>
+
+<textarea
+name="address"
+placeholder="Delivery Address"
+required>
+</textarea>
+
+<br><br>
+
+<button type="submit">
+
+Continue to Payment
+
+</button>
+
+</form>
+
+</body>
+</html>
